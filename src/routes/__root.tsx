@@ -8,10 +8,18 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Phone } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LanguageProvider, useI18n } from "@/i18n";
+import { Sidebar, BottomBar, LangToggle } from "@/components/peta/Navigation";
+import Logo from "@/components/peta/Logo";
+import { WhatsAppGlyph } from "@/components/peta/BookingWizard";
+import { share } from "@/lib/share";
+import { CLINIC_PHONE, CLINIC_WHATSAPP } from "@/utils/booking";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 
 function NotFoundComponent() {
   return (
@@ -81,14 +89,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Peta Pets — بيتا بيتس | Veterinary Clinic" },
+      { name: "description", content: "Peta Pets Veterinary Clinic — book consultations, vaccinations, surgeries, grooming, and order medicines." },
+      { name: "author", content: "Peta Pets" },
+      { property: "og:title", content: "Peta Pets — بيتا بيتس" },
+      { property: "og:description", content: "Peta Pets Veterinary Clinic — book consultations, vaccinations, surgeries, grooming, and order medicines." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -106,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>
@@ -118,13 +125,77 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function MobileHeader() {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  return (
+    <header className="md:hidden shrink-0 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 px-4 bg-[rgb(var(--color-bg))]/92 backdrop-blur border-b border-white/8">
+      <div className="flex items-center justify-between gap-2">
+        <button type="button" onClick={() => navigate("/")} className="ring-focus rounded-xl">
+          <Logo size={34} />
+        </button>
+        <div className="flex items-center gap-1.5">
+          <LangToggle />
+          <a
+            href={`tel:${CLINIC_PHONE}`}
+            className="w-9 h-9 grid place-items-center rounded-full border border-white/12 bg-white/5 text-white"
+            aria-label={t("common.callNow")}
+          >
+            <Phone className="w-4 h-4" strokeWidth={2.2} />
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function WhatsAppFab() {
+  const { t } = useI18n();
+  return (
+    <button
+      type="button"
+      onClick={() => share.whatsapp(CLINIC_WHATSAPP, `${t("brand.name")} - ${t("common.whatsapp")}`)}
+      className="fixed z-40 end-4 bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-6 md:end-6 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-[0_14px_30px_-10px_rgba(37,211,102,0.8)] hover:brightness-105 active:scale-95 transition-all"
+      aria-label={t("common.whatsapp")}
+    >
+      <WhatsAppGlyph className="w-7 h-7" />
+    </button>
+  );
+}
+
+function AppShell() {
+  const scrollRef = useRef<HTMLElement | null>(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [pathname]);
+
+  return (
+    <div className="h-dvh flex bg-[rgb(var(--color-bg))] text-white overflow-hidden">
+      <Sidebar />
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
+        <MobileHeader />
+        <main ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto">
+          <div className="pb-[calc(76px+env(safe-area-inset-bottom,0px))] md:pb-4">
+            <Outlet />
+          </div>
+        </main>
+        <BottomBar />
+      </div>
+      <WhatsAppFab />
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+        <AppShell />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

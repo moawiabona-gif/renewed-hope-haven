@@ -1,0 +1,90 @@
+{
+  "source": "code-archive",
+  "project": "Peta Pets",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Peta_Pets-whacka-export.zip (React + Vite + Tailwind + react-router-dom)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "rules.json collections (bookings, medOrders, pets, vaccinations)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "data/bookings.json (6 rows), data/medOrders.json (2 rows)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "people/users.csv (0 rows), people/team.csv (0 rows)",
+      "outcome": "none_present",
+      "status": "verified",
+      "next_action": "No user accounts existed in the export; public booking and pet profile flows preserved"
+    },
+    {
+      "capability": "authorization",
+      "source": "rules.json (anyone can create bookings, pets, vaccinations, medOrders; creator/admin can cancel bookings)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "files/index.csv",
+      "outcome": "none_present",
+      "status": "verified",
+      "next_action": "No uploaded file bytes in archive"
+    },
+    {
+      "capability": "external_providers",
+      "source": "WhatsApp wa.me handoff (+249991518076) and tel: call links",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "none",
+      "outcome": "none_present",
+      "status": "verified",
+      "next_action": "None required"
+    },
+    {
+      "capability": "callbacks_webhooks_schedules",
+      "source": "none",
+      "outcome": "none_present",
+      "status": "verified",
+      "next_action": "None required"
+    },
+    {
+      "capability": "secrets",
+      "source": "No user-owned API secrets required",
+      "outcome": "none_present",
+      "status": "verified",
+      "next_action": "None required"
+    },
+    {
+      "capability": "cutover",
+      "source": "Archive migration",
+      "outcome": "ready_after_publish",
+      "status": "pending",
+      "next_action": "Publish app when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "Build, routes, Cloud data read/write, and UI check",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None"
+    }
+  ]
+}

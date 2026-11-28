@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Home-screen support uses a static JSON manifest and PNG icons linked from the root head, without an app-shell service worker; offline caching is outside this feature's scope and must not affect previews.

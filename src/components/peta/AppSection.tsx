@@ -8,15 +8,15 @@ const copy = {
   label: { en: "OUR APP", ar: "تطبيقنا" },
   doctor: { en: "Dr. Muawiya Mohamed Ali Al-Fadil", ar: "د. معاوية محمد علي الفاضل" },
   description: {
-    en: "Pet care in Sudan, wherever you are. Book veterinary visits, keep track of vaccinations, and order your pet’s medicines with Beta Pets.",
+    en: "Pet care in Sudan, wherever you are. Book veterinary visits, keep track of vaccinations, and order your pet’s medicines with Peta Pets.",
     ar: "رعاية حيوانك الأليف في السودان أينما كنت. احجز الزيارات البيطرية، وتابع التطعيمات، واطلب الأدوية مع تطبيق بيتا بيتس.",
   },
   download: { en: "Download app", ar: "تحميل التطبيق" },
   pending: { en: "Download link not yet available", ar: "رابط التحميل غير متاح بعد" },
   contact: { en: "Contact the clinic", ar: "تواصل مع العيادة" },
-  message: { en: "Hello, I’d like to know more about the Beta Pets app.", ar: "مرحباً، أود معرفة المزيد عن تطبيق بيتا بيتس." },
+  message: { en: "Hello, I’d like to know more about the Peta Pets app.", ar: "مرحباً، أود معرفة المزيد عن تطبيق بيتا بيتس." },
   logoAlt: {
-    en: "Dr. Muawiya Mohamed Ali Al-Fadil, founder of the Beta Pets app",
+    en: "Dr. Muawiya Mohamed Ali Al-Fadil, founder of the Peta Pets app",
     ar: "د. معاوية محمد علي الفاضل، مؤسس تطبيق بيتا بيتس",
   },
 };
@@ -31,7 +31,7 @@ export default function AppSection() {
   const { pick } = useI18n();
 
   return (
-    <section aria-labelledby="beta-pets-title" className="mt-6 border-y border-primary/25 py-6 md:py-8 text-foreground tracking-normal">
+    <section aria-labelledby="peta-pets-title" className="mt-6 border-y border-primary/25 py-6 md:py-8 text-foreground tracking-normal">
       <div className="flex items-center gap-2 text-primary text-xs font-bold">
         <Smartphone className="size-4" aria-hidden="true" />
         <span>{pick(copy.label)}</span>
@@ -45,7 +45,7 @@ export default function AppSection() {
           className="size-[60px] md:size-[76px] shrink-0 rounded-full object-cover border border-white/12 ring-2 ring-primary/50 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.95)]"
         />
         <div className="min-w-0">
-          <h2 id="beta-pets-title" className="text-2xl md:text-3xl font-extrabold leading-tight" dir="ltr">Beta Pets</h2>
+          <h2 id="peta-pets-title" className="text-2xl md:text-3xl font-extrabold leading-tight" dir="ltr">Peta Pets</h2>
           <p className="mt-1 text-xs md:text-sm text-primary leading-relaxed">{pick(copy.doctor)}</p>
         </div>
       </div>

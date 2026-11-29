@@ -70,26 +70,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-shop-background: var(--shop-background);
-  --color-shop-card: var(--shop-card);
-  --color-shop-foreground: var(--shop-foreground);
-  --color-shop-muted: var(--shop-muted);
-  --color-shop-border: var(--shop-border);
-  --color-shop-action: var(--shop-action);
-  --color-shop-action-foreground: var(--shop-action-foreground);
-  --color-shop-action-hover: var(--shop-action-hover);
+  --shadow-category-hover: 0 18px 38px -24px rgba(212, 175, 55, 0.45);
 }
 
 :root {
   --radius: 0.625rem;
-  --shop-background: oklch(0.967 0.012 85);
-  --shop-card: oklch(1 0 0);
-  --shop-foreground: oklch(0.27 0.012 85);
-  --shop-muted: oklch(0.48 0.018 85);
-  --shop-border: oklch(0.86 0.025 85);
-  --shop-action: oklch(0.35 0.045 155);
-  --shop-action-foreground: oklch(1 0 0);
-  --shop-action-hover: oklch(0.29 0.04 155);
   --color-bg: 8 8 10;
   --color-primary: 212 175 55;
   --color-secondary: 232 199 102;

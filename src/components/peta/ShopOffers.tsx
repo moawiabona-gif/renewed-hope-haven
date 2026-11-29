@@ -9,31 +9,30 @@ export default function ShopOffers() {
   return (
     <section
       aria-labelledby="shop-offers-title"
-      className="mt-8 -mx-4 md:-mx-8 bg-shop-background px-4 py-8 md:px-8 md:py-12 text-shop-foreground tracking-normal"
+      className="mt-7 text-foreground tracking-normal"
     >
-      <header className="mb-8 md:mb-10">
-        <p className="mb-2 text-xs font-semibold text-shop-muted" dir="ltr">Peta Pets Clinic</p>
-        <h2 id="shop-offers-title" className="text-3xl md:text-4xl font-semibold leading-tight">
+      <header className="mb-3">
+        <h2 id="shop-offers-title" className="text-[17px] md:text-xl font-extrabold leading-tight">
           {pick({ en: "Supplies", ar: "المستلزمات" })}
         </h2>
       </header>
 
-      <div className="space-y-10 md:space-y-12">
+      <div className="space-y-7">
         {SHOP_CATEGORIES.map((category) => (
           <section key={category.id} aria-labelledby={`shop-${category.id}`}>
-            <h3 id={`shop-${category.id}`} className="mb-5 border-b border-shop-border pb-4 text-xl md:text-2xl font-semibold">
+            <h3 id={`shop-${category.id}`} className="mb-3 text-[17px] md:text-xl font-extrabold">
               {pick(category.title)}
             </h3>
-            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {category.products.map((product) => (
-                <article key={product.name} className="flex min-w-0 flex-col rounded-md border border-shop-border bg-shop-card p-4 md:p-5">
-                  <h4 className="min-h-12 text-base font-semibold leading-6 text-start break-words" dir="rtl">
+                <article key={product.name} className="card-soft p-4 flex min-w-0 flex-col gap-3 hover:border-primary/25 transition-colors">
+                  <h4 className="min-h-10 text-[15px] font-extrabold leading-snug text-start break-words" dir="rtl">
                     {shopName(product, lang)}
                   </h4>
-                  <p className="mt-4 mb-5 text-xl font-semibold tabular-nums text-start" dir="ltr">
+                  <p className="num text-[15px] font-extrabold text-primary text-start" dir="ltr">
                     {shopPrice(product.price, lang)}
                   </p>
-                  <Button asChild variant="shop" className="mt-auto h-auto min-h-11 w-full whitespace-normal px-2 py-2 text-xs md:text-sm leading-5">
+                  <Button asChild className="mt-auto h-10 w-full rounded-xl px-4 text-[12.5px] font-extrabold hover:bg-secondary active:scale-[0.98] transition-all">
                     <a
                       href={`https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(shopOrderMessage(product, lang))}`}
                       target="_blank"

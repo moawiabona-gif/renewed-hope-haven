@@ -33,3 +33,4 @@ use the editor.
 - Keep homepage app promotion in a dedicated presentation component using existing semantic tokens and shared buttons, so it does not change clinic workflows or the site's identity.
 - Restore saved language in a mount effect and persist only after restoration, so SSR matches the initial browser render and does not overwrite a returning visitor's preference.
 - Keep bilingual shop catalogue data separate from its presentation and open supplies inline from the final homepage category card, without a separate route; WhatsApp links do not write medicine-order records, so retail products do not alter clinic workflows.
+- Render all homepage category tiles through the shared CategoryCard using the original card-soft and icon styles, so new categories cannot drift from the clinic categories.

@@ -1,5 +1,7 @@
 # Homepage app section
 
+- [x] Reuse the shared original category card for all eight categories and remove the separate shop theme; verify prices, layout, and WhatsApp ordering.
+
 - [x] Match the supplies card icon to existing categories and verify Arabic names with SDG prices without changing other sections.
 
 - [x] Move supplies into an expandable final category card, preserving the seven clinic cards and verifying Arabic prices and ordering.

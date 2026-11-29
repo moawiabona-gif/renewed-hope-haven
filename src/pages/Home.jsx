@@ -12,7 +12,7 @@ import { share } from '../lib/share'
 import { CLINIC_WHATSAPP } from '../utils/booking'
 import AppSection from '../components/peta/AppSection'
 import ShopOffers from '../components/peta/ShopOffers'
-import { Button } from '../components/ui/button'
+import CategoryCard from '../components/peta/CategoryCard'
 
 const HERO_IMG =
   'https://api.whacka.app/storage/v1/object/public/app-images/projects/3ffcba02-ca55-4aae-8f0e-c7c758579b11/gen-75b51991-1795876075723.webp'
@@ -144,39 +144,19 @@ export default function Home() {
         {/* ── categories ───────────────────────────── */}
         <section className="mt-6" aria-label={t('home.categoriesTitle')}>
           <SectionHead title={t('home.categoriesTitle')} />
-          <div className="grid grid-cols-4 md:grid-cols-7 gap-2 md:gap-3">
-            {CATEGORIES.map((c, i) => {
-              const a = accentOf(c.accent)
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => navigate(`/services?cat=${c.id}`)}
-                  className="rise card-soft p-2.5 md:p-3 flex flex-col items-center gap-1.5 text-center hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-24px_rgba(212,175,55,0.45)] transition-all"
-                  style={{ animationDelay: `${80 + i * 40}ms` }}
-                >
-                  <span className={`w-10 h-10 rounded-xl ${a.soft} ${a.text} grid place-items-center`}>
-                    <Icon name={c.icon} className="w-5 h-5" />
-                  </span>
-                  <span className="text-[10.5px] md:text-[11.5px] font-bold leading-tight text-white">
-                    {pick(c.label)}
-                  </span>
-                </button>
-              )
-            })}
-            <Button
-              type="button"
-              variant="outline"
-              aria-expanded={suppliesOpen}
-              aria-controls="supplies-view"
+          <div className="grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-3">
+            {CATEGORIES.map((c, i) => (
+              <CategoryCard key={c.id} label={pick(c.label)} icon={c.icon} accent={c.accent} index={i} onClick={() => navigate(`/services?cat=${c.id}`)} />
+            ))}
+            <CategoryCard
+              label="المستلزمات"
+              icon="bone"
+              accent="teal"
+              index={CATEGORIES.length}
+              expanded={suppliesOpen}
+              controls="supplies-view"
               onClick={() => setSuppliesOpen((open) => !open)}
-              className="card-soft h-auto min-w-0 whitespace-normal p-2.5 md:p-3 flex flex-col items-center gap-1.5 text-center text-foreground hover:-translate-y-0.5 hover:bg-card hover:text-foreground transition-all"
-            >
-              <span className="w-10 h-10 rounded-xl bg-primary/12 text-primary grid place-items-center">
-                <Icon name="bone" className="w-5 h-5" />
-              </span>
-              <span className="text-[10.5px] md:text-[11.5px] font-bold leading-tight">المستلزمات</span>
-            </Button>
+            />
           </div>
           <div id="supplies-view" hidden={!suppliesOpen}>
             {suppliesOpen && <ShopOffers />}

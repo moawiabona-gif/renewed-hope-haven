@@ -2,6 +2,7 @@ import { Bell, CalendarCheck, Download, MessageCircle, Pill, Smartphone } from "
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { CLINIC_WHATSAPP } from "@/utils/booking";
+import portrait from "@/assets/dr-muawiya-portrait.png.asset.json";
 
 const copy = {
   label: { en: "OUR APP", ar: "تطبيقنا" },
@@ -14,6 +15,10 @@ const copy = {
   pending: { en: "Download link not yet available", ar: "رابط التحميل غير متاح بعد" },
   contact: { en: "Contact the clinic", ar: "تواصل مع العيادة" },
   message: { en: "Hello, I’d like to know more about the Beta Pets app.", ar: "مرحباً، أود معرفة المزيد عن تطبيق بيتا بيتس." },
+  logoAlt: {
+    en: "Dr. Muawiya Mohamed Ali Al-Fadil, founder of the Beta Pets app",
+    ar: "د. معاوية محمد علي الفاضل، مؤسس تطبيق بيتا بيتس",
+  },
 };
 
 const features = [
@@ -32,7 +37,13 @@ export default function AppSection() {
         <span>{pick(copy.label)}</span>
       </div>
       <div className="mt-4 flex items-start gap-4">
-        <img src="/icons/icon-192.png" alt="" width={72} height={72} className="size-14 md:size-[72px] shrink-0 rounded-xl" />
+        <img
+          src={portrait.url}
+          alt={pick(copy.logoAlt)}
+          width={720}
+          height={720}
+          className="size-[60px] md:size-[76px] shrink-0 rounded-full object-cover border border-white/12 ring-2 ring-primary/50 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.95)]"
+        />
         <div className="min-w-0">
           <h2 id="beta-pets-title" className="text-2xl md:text-3xl font-extrabold leading-tight" dir="ltr">Beta Pets</h2>
           <p className="mt-1 text-xs md:text-sm text-primary leading-relaxed">{pick(copy.doctor)}</p>

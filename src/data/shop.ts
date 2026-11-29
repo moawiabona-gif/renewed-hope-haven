@@ -67,16 +67,16 @@ export const SHOP_CATEGORIES = [
   },
 ];
 
-export function shopName(product: ShopProduct, lang: string) {
-  return lang === "ar" ? product.nameAr ?? product.name : product.name;
+export function shopName(product: ShopProduct, _lang: string) {
+  return product.nameAr ?? product.name;
 }
 
-export function shopPrice(price: number, lang = "en") {
-  return lang === "ar" ? `${price} جنيه` : `${price.toLocaleString("en-US")} SDG`;
+export function shopPrice(price: number, _lang = "en") {
+  return `${price.toLocaleString("en-US")} SDG`;
 }
 
 export function shopOrderMessage(product: ShopProduct, lang: string) {
   return lang === "ar"
     ? `مرحباً بيتا بيتس، أود طلب ${shopName(product, lang)}\nالسعر: ${shopPrice(product.price, lang)}`
-    : `Hello Peta Pets, I would like to order ${product.name}\nPrice: ${shopPrice(product.price)}`;
+    : `Hello Peta Pets, I would like to order ${shopName(product, lang)}\nPrice: ${shopPrice(product.price)}`;
 }

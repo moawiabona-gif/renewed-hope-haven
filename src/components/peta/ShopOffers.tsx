@@ -27,10 +27,10 @@ export default function ShopOffers() {
             <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
               {category.products.map((product) => (
                 <article key={product.name} className="flex min-w-0 flex-col rounded-md border border-shop-border bg-shop-card p-4 md:p-5">
-                  <h4 className="min-h-12 text-base font-semibold leading-6 text-start break-words" dir={lang === "ar" ? "rtl" : "ltr"}>
+                  <h4 className="min-h-12 text-base font-semibold leading-6 text-start break-words" dir="rtl">
                     {shopName(product, lang)}
                   </h4>
-                  <p className="mt-4 mb-5 text-xl font-semibold tabular-nums text-start" dir={lang === "ar" ? "rtl" : "ltr"}>
+                  <p className="mt-4 mb-5 text-xl font-semibold tabular-nums text-start" dir="ltr">
                     {shopPrice(product.price, lang)}
                   </p>
                   <Button asChild variant="shop" className="mt-auto h-auto min-h-11 w-full whitespace-normal px-2 py-2 text-xs md:text-sm leading-5">

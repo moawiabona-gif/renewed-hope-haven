@@ -1,5 +1,7 @@
 # Homepage app section
 
+- [x] Match the supplies card icon to existing categories and verify Arabic names with SDG prices without changing other sections.
+
 - [x] Move supplies into an expandable final category card, preserving the seven clinic cards and verifying Arabic prices and ordering.
 
 - [x] Add separate Shop Offers category grids with all supplied SDG prices and WhatsApp ordering.

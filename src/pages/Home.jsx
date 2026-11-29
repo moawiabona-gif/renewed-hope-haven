@@ -170,9 +170,12 @@ export default function Home() {
               aria-expanded={suppliesOpen}
               aria-controls="supplies-view"
               onClick={() => setSuppliesOpen((open) => !open)}
-              className="h-auto min-h-20 min-w-0 whitespace-normal rounded-md border-primary/25 bg-card px-2 py-3 text-[10.5px] md:text-[11.5px] font-bold text-foreground hover:bg-accent hover:text-accent-foreground"
+              className="card-soft h-auto min-w-0 whitespace-normal p-2.5 md:p-3 flex flex-col items-center gap-1.5 text-center text-foreground hover:-translate-y-0.5 hover:bg-card hover:text-foreground transition-all"
             >
-              {pick({ ar: 'المستلزمات', en: 'Supplies' })}
+              <span className="w-10 h-10 rounded-xl bg-primary/12 text-primary grid place-items-center">
+                <Icon name="bone" className="w-5 h-5" />
+              </span>
+              <span className="text-[10.5px] md:text-[11.5px] font-bold leading-tight">المستلزمات</span>
             </Button>
           </div>
           <div id="supplies-view" hidden={!suppliesOpen}>

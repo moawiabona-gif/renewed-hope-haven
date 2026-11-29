@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SHOP_CATEGORIES, shopOrderMessage, shopPrice } from "@/data/shop";
+import { SHOP_CATEGORIES, shopName, shopOrderMessage, shopPrice } from "@/data/shop";
 
 const expectedPrices: [string, number][] = [
   ["Alpha 1kg Kitten", 65000],
@@ -76,12 +76,21 @@ describe("Shop catalogue pricing", () => {
     const product = { name: "Paper Hair Remover", price: 33000 };
     expect(shopOrderMessage(product, "en")).toContain("Paper Hair Remover");
     expect(shopOrderMessage(product, "en")).toContain("33,000 SDG");
-    expect(shopOrderMessage(product, "ar")).toContain("33000 جنيه");
+    expect(shopOrderMessage(product, "ar")).toContain("33,000 SDG");
   });
 
-  it("displays Arabic prices in Sudanese pounds exactly as supplied", () => {
-    expect(shopPrice(65000, "ar")).toBe("65000 جنيه");
-    expect(shopPrice(33000, "ar")).toBe("33000 جنيه");
-    expect(shopPrice(80000, "ar")).toBe("80000 جنيه");
+  it("displays comma-separated SDG prices in Arabic too", () => {
+    expect(shopPrice(65000, "ar")).toBe("65,000 SDG");
+    expect(shopPrice(33000, "ar")).toBe("33,000 SDG");
+    expect(shopPrice(80000, "ar")).toBe("80,000 SDG");
+  });
+
+  it("uses the Arabic product name in both languages and order messages", () => {
+    const product = { name: "Alpha 1kg Kitten", nameAr: "ألفا 1 كيلو كيتن", price: 65000 };
+    for (const lang of ["ar", "en"]) {
+      expect(shopName(product, lang)).toBe("ألفا 1 كيلو كيتن");
+      expect(shopOrderMessage(product, lang)).toContain("ألفا 1 كيلو كيتن");
+      expect(shopOrderMessage(product, lang)).toContain("65,000 SDG");
+    }
   });
 });

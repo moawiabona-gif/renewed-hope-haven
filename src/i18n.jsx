@@ -621,20 +621,24 @@ const DICT = { ar: AR, en: EN }
 const LanguageContext = createContext(null)
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => {
-    try {
-      const saved = localStorage.getItem('peta-lang')
-      return saved === 'en' ? 'en' : 'ar'
-    } catch {
-      return 'ar'
-    }
-  })
+  const [lang, setLang] = useState('ar')
+  const [languageLoaded, setLanguageLoaded] = useState(false)
 
   useEffect(() => {
-    try { localStorage.setItem('peta-lang', lang) } catch { /* ignore */ }
+    try {
+      const saved = localStorage.getItem('peta-lang')
+      setLang(saved === 'en' ? 'en' : 'ar')
+    } catch { /* use the default language */ }
+    setLanguageLoaded(true)
+  }, [])
+
+  useEffect(() => {
+    if (languageLoaded) {
+      try { localStorage.setItem('peta-lang', lang) } catch { /* ignore */ }
+    }
     document.documentElement.lang = lang
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
-  }, [lang])
+  }, [lang, languageLoaded])
 
   const t = useCallback(
     (key, vars) => {

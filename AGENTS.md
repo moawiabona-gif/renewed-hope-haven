@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Home-screen support uses a static JSON manifest and PNG icons linked from the root head, without an app-shell service worker; offline caching is outside this feature's scope and must not affect previews.
+- Keep homepage app promotion in a dedicated presentation component using existing semantic tokens and shared buttons, so it does not change clinic workflows or the site's identity.
+- Restore saved language in a mount effect and persist only after restoration, so SSR matches the initial browser render and does not overwrite a returning visitor's preference.

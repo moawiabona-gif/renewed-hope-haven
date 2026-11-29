@@ -58,6 +58,15 @@ describe("Shop catalogue pricing", () => {
     expect(new Set(products.map((product) => product.name)).size).toBe(42);
   });
 
+  it.each([
+    { id: "dry-food", expected: expectedPrices.slice(0, 6) },
+    { id: "cat-litter", expected: expectedPrices.slice(6, 14) },
+    { id: "accessories", expected: expectedPrices.slice(14) },
+  ])("keeps every supplied product in its correct $id category", ({ id, expected }) => {
+    const category = SHOP_CATEGORIES.find((entry) => entry.id === id);
+    expect(category?.products.map((product) => [product.name, product.price])).toEqual(expected);
+  });
+
   it("uses comma-separated SDG amounts", () => {
     expect(shopPrice(65000)).toBe("65,000 SDG");
     expect(shopPrice(33000)).toBe("33,000 SDG");

@@ -2,6 +2,7 @@
 
 - [x] Add separate Shop Offers category grids with all supplied SDG prices and WhatsApp ordering.
 - [x] Verify Shop Offers prices, ordering, and mobile/desktop layout.
+- [x] Recheck the updated supply list against the existing Shop Offers, without duplicating any products or sections.
 
 - [x] Add Peta Pets name, description, features, and clinic contact beneath the homepage introduction, retaining existing styling and languages.
 - [x] Verify mobile and desktop display and contact link in Arabic and English.

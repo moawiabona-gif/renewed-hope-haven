@@ -1,5 +1,8 @@
 # Homepage app section
 
+- [x] Add separate Shop Offers category grids with all supplied SDG prices and WhatsApp ordering.
+- [x] Verify Shop Offers prices, ordering, and mobile/desktop layout.
+
 - [x] Add Peta Pets name, description, features, and clinic contact beneath the homepage introduction, retaining existing styling and languages.
 - [x] Verify mobile and desktop display and contact link in Arabic and English.
 - [x] Show the doctor's portrait as a round image beside the Peta Pets name, clear on phone and desktop.

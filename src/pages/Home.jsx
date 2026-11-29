@@ -11,6 +11,7 @@ import { WhatsAppGlyph } from '../components/peta/BookingWizard'
 import { share } from '../lib/share'
 import { CLINIC_WHATSAPP } from '../utils/booking'
 import AppSection from '../components/peta/AppSection'
+import ShopOffers from '../components/peta/ShopOffers'
 
 const HERO_IMG =
   'https://api.whacka.app/storage/v1/object/public/app-images/projects/3ffcba02-ca55-4aae-8f0e-c7c758579b11/gen-75b51991-1795876075723.webp'
@@ -108,6 +109,8 @@ export default function Home() {
         </section>
 
         <AppSection />
+
+        <ShopOffers />
 
         {/* ── reminder ─────────────────────────────── */}
         {reminder && (

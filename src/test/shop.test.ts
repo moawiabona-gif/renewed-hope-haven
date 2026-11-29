@@ -74,9 +74,14 @@ describe("Shop catalogue pricing", () => {
 
   it("includes the selected product and exact price in the WhatsApp order", () => {
     const product = { name: "Paper Hair Remover", price: 33000 };
-    for (const language of ["en", "ar"]) {
-      expect(shopOrderMessage(product, language)).toContain("Paper Hair Remover");
-      expect(shopOrderMessage(product, language)).toContain("33,000 SDG");
-    }
+    expect(shopOrderMessage(product, "en")).toContain("Paper Hair Remover");
+    expect(shopOrderMessage(product, "en")).toContain("33,000 SDG");
+    expect(shopOrderMessage(product, "ar")).toContain("33000 جنيه");
+  });
+
+  it("displays Arabic prices in Sudanese pounds exactly as supplied", () => {
+    expect(shopPrice(65000, "ar")).toBe("65000 جنيه");
+    expect(shopPrice(33000, "ar")).toBe("33000 جنيه");
+    expect(shopPrice(80000, "ar")).toBe("80000 جنيه");
   });
 });

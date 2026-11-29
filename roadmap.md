@@ -1,5 +1,7 @@
 # Homepage app section
 
+- [x] Move supplies into an expandable final category card, preserving the seven clinic cards and verifying Arabic prices and ordering.
+
 - [x] Add separate Shop Offers category grids with all supplied SDG prices and WhatsApp ordering.
 - [x] Verify Shop Offers prices, ordering, and mobile/desktop layout.
 - [x] Recheck the updated supply list against the existing Shop Offers, without duplicating any products or sections.

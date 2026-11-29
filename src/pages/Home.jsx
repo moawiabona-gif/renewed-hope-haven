@@ -12,6 +12,7 @@ import { share } from '../lib/share'
 import { CLINIC_WHATSAPP } from '../utils/booking'
 import AppSection from '../components/peta/AppSection'
 import ShopOffers from '../components/peta/ShopOffers'
+import { Button } from '../components/ui/button'
 
 const HERO_IMG =
   'https://api.whacka.app/storage/v1/object/public/app-images/projects/3ffcba02-ca55-4aae-8f0e-c7c758579b11/gen-75b51991-1795876075723.webp'
@@ -20,6 +21,7 @@ export default function Home() {
   const { t, pick, fmtPrice, lang, fmtDate } = useI18n()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
+  const [suppliesOpen, setSuppliesOpen] = useState(false)
   const { data: vaccinations } = useLiveShared('vaccinations', { order: 'nextDate' })
 
   const reminder = useMemo(() => {
@@ -110,8 +112,6 @@ export default function Home() {
 
         <AppSection />
 
-        <ShopOffers />
-
         {/* ── reminder ─────────────────────────────── */}
         {reminder && (
           <div className="mt-4 rise" style={{ animationDelay: '60ms' }}>
@@ -142,7 +142,7 @@ export default function Home() {
         )}
 
         {/* ── categories ───────────────────────────── */}
-        <section className="mt-6">
+        <section className="mt-6" aria-label={t('home.categoriesTitle')}>
           <SectionHead title={t('home.categoriesTitle')} />
           <div className="grid grid-cols-4 md:grid-cols-7 gap-2 md:gap-3">
             {CATEGORIES.map((c, i) => {
@@ -164,6 +164,19 @@ export default function Home() {
                 </button>
               )
             })}
+            <Button
+              type="button"
+              variant="outline"
+              aria-expanded={suppliesOpen}
+              aria-controls="supplies-view"
+              onClick={() => setSuppliesOpen((open) => !open)}
+              className="h-auto min-h-20 min-w-0 whitespace-normal rounded-md border-primary/25 bg-card px-2 py-3 text-[10.5px] md:text-[11.5px] font-bold text-foreground hover:bg-accent hover:text-accent-foreground"
+            >
+              {pick({ ar: 'المستلزمات', en: 'Supplies' })}
+            </Button>
+          </div>
+          <div id="supplies-view" hidden={!suppliesOpen}>
+            {suppliesOpen && <ShopOffers />}
           </div>
         </section>
 

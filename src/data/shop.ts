@@ -1,77 +1,82 @@
 export type ShopProduct = {
   name: string;
   price: number;
+  nameAr?: string;
 };
 
 export const SHOP_CATEGORIES = [
   {
     id: "dry-food",
-    title: { en: "Dry Food", ar: "الطعام الجاف" },
+    title: { en: "Dry Food", ar: "الدراي فود" },
     products: [
-      { name: "Alpha 1kg Kitten", price: 65000 },
-      { name: "My Dear 1.5kg", price: 75000 },
-      { name: "Friskies 300g", price: 47000 },
-      { name: "Kiki Regular 800g", price: 65000 },
-      { name: "Vita Regular 800g", price: 65000 },
-      { name: "Catnip Herb Only", price: 50000 },
+      { name: "Alpha 1kg Kitten", nameAr: "ألفا 1 كيلو كيتن", price: 65000 },
+      { name: "My Dear 1.5kg", nameAr: "ماي دير 1.5 كيلو", price: 75000 },
+      { name: "Friskies 300g", nameAr: "فريسكيس 300 جرام", price: 47000 },
+      { name: "Kiki Regular 800g", nameAr: "كيكي عادي 800 جرام", price: 65000 },
+      { name: "Vita Regular 800g", nameAr: "فيتا عادي 800 جرام", price: 65000 },
+      { name: "Catnip Herb Only", nameAr: "كات نيب حشيش فقط", price: 50000 },
     ],
   },
   {
     id: "cat-litter",
-    title: { en: "Cat Litter Sand", ar: "رمل القطط" },
+    title: { en: "Cat Litter Sand", ar: "الرملة" },
     products: [
-      { name: "Kiki Cat Turkish 5L", price: 65000 },
-      { name: "Cats Club Turkish 5L", price: 65000 },
-      { name: "Cat Moon Turkish 5L", price: 65000 },
-      { name: "Fresh Turkish 5L", price: 65000 },
-      { name: "Zii Turkish 5L", price: 65000 },
-      { name: "Feline Turkish 5L", price: 65000 },
-      { name: "Lindo Cat Turkish 5L", price: 65000 },
-      { name: "K9 Chinese 5L", price: 65000 },
+      { name: "Kiki Cat Turkish 5L", nameAr: "كيكي كات تركي 5 لتر", price: 65000 },
+      { name: "Cats Club Turkish 5L", nameAr: "كاتس كلوب تركي 5 لتر", price: 65000 },
+      { name: "Cat Moon Turkish 5L", nameAr: "كات مون تركي 5 لتر", price: 65000 },
+      { name: "Fresh Turkish 5L", nameAr: "فريش تركي 5 لتر", price: 65000 },
+      { name: "Zii Turkish 5L", nameAr: "زيي تركي 5 لتر", price: 65000 },
+      { name: "Feline Turkish 5L", nameAr: "فيلين تركي 5 لتر", price: 65000 },
+      { name: "Lindo Cat Turkish 5L", nameAr: "ليندو كات تركي 5 لتر", price: 65000 },
+      { name: "K9 Chinese 5L", nameAr: "كي ناين صيني 5 لتر", price: 65000 },
     ],
   },
   {
     id: "accessories",
-    title: { en: "Accessories", ar: "المستلزمات" },
+    title: { en: "Accessories", ar: "الاكسسوارات" },
     products: [
-      { name: "Large Cage", price: 80000 },
-      { name: "Large Transport Bag", price: 50000 },
-      { name: "Medium Transport Bag", price: 45000 },
-      { name: "Small Transport Bag", price: 40000 },
-      { name: "Cat and Dog Bed", price: 60000 },
-      { name: "Large Litter Box", price: 60000 },
-      { name: "Medium Litter Box", price: 50000 },
-      { name: "Small Litter Box", price: 40000 },
-      { name: "Scoop", price: 35000 },
-      { name: "Silicone Hair Remover", price: 35000 },
-      { name: "Paper Hair Remover", price: 33000 },
-      { name: "Wooden Magic Hair Remover", price: 35000 },
-      { name: "Automatic Feeder", price: 60000 },
-      { name: "Large Steel Bowl", price: 50000 },
-      { name: "Plastic Double Bowl", price: 45000 },
-      { name: "Neck Collar with Bell", price: 35000 },
-      { name: "Walking Collar", price: 45000 },
-      { name: "Double Sided Dog Comb", price: 35000 },
-      { name: "T Dog Comb", price: 35000 },
-      { name: "Double T Dog Comb", price: 35000 },
-      { name: "Deworming Pill Syringe", price: 35000 },
-      { name: "Surgical Neck Collar E-Collar", price: 40000 },
-      { name: "Imported Brush", price: 40000 },
-      { name: "Small Steel Teeth Brush", price: 35000 },
-      { name: "Dog Muzzle", price: 60000 },
-      { name: "Dog Chew Toy", price: 40000 },
-      { name: "Cat Chew Toy", price: 40000 },
-      { name: "Leash with Harness for Small Dogs", price: 60000 },
+      { name: "Large Cage", nameAr: "قفص كبير", price: 80000 },
+      { name: "Large Transport Bag", nameAr: "شنطة نقل حجم كبير", price: 50000 },
+      { name: "Medium Transport Bag", nameAr: "شنطة نقل حجم وسط", price: 45000 },
+      { name: "Small Transport Bag", nameAr: "شنطة نقل حجم صغير", price: 40000 },
+      { name: "Cat and Dog Bed", nameAr: "سرير قطط وكلاب", price: 60000 },
+      { name: "Large Litter Box", nameAr: "لتر بوكس حجم كبير", price: 60000 },
+      { name: "Medium Litter Box", nameAr: "لتر بوكس حجم وسط", price: 50000 },
+      { name: "Small Litter Box", nameAr: "لتر بوكس حجم صغير", price: 40000 },
+      { name: "Scoop", nameAr: "جاروف", price: 35000 },
+      { name: "Silicone Hair Remover", nameAr: "لمامة شعر سيليكون", price: 35000 },
+      { name: "Paper Hair Remover", nameAr: "لمامة شعر ورق", price: 33000 },
+      { name: "Wooden Magic Hair Remover", nameAr: "لمامة شعر سحرية خشب", price: 35000 },
+      { name: "Automatic Feeder", nameAr: "أكالة أوتوماتيك", price: 60000 },
+      { name: "Large Steel Bowl", nameAr: "طبق استيل كبير", price: 50000 },
+      { name: "Plastic Double Bowl", nameAr: "طبق بلاستيك 2 عين", price: 45000 },
+      { name: "Neck Collar with Bell", nameAr: "طوق رقبة بجرس", price: 35000 },
+      { name: "Walking Collar", nameAr: "طوق تمشية", price: 45000 },
+      { name: "Double Sided Dog Comb", nameAr: "مشط 2 جمبه كلاب", price: 35000 },
+      { name: "T Dog Comb", nameAr: "مشط T كلاب", price: 35000 },
+      { name: "Double T Dog Comb", nameAr: "مشط T مجوز كلاب", price: 35000 },
+      { name: "Deworming Pill Syringe", nameAr: "محقن حبوب ديدان", price: 35000 },
+      { name: "Surgical Neck Collar E-Collar", nameAr: "طوق رقبة عمليات كولا", price: 40000 },
+      { name: "Imported Brush", nameAr: "فرشة مستوردة", price: 40000 },
+      { name: "Small Steel Teeth Brush", nameAr: "فرشة صغيرة أسنان حديد", price: 35000 },
+      { name: "Dog Muzzle", nameAr: "كمامة كلاب", price: 60000 },
+      { name: "Dog Chew Toy", nameAr: "عضاضة كلاب", price: 40000 },
+      { name: "Cat Chew Toy", nameAr: "عضاضة قطط", price: 40000 },
+      { name: "Leash with Harness for Small Dogs", nameAr: "ليش بصديرية للكلاب الصغيرة", price: 60000 },
     ],
   },
 ];
 
-export function shopPrice(price: number) {
-  return `${price.toLocaleString("en-US")} SDG`;
+export function shopName(product: ShopProduct, lang: string) {
+  return lang === "ar" ? product.nameAr ?? product.name : product.name;
+}
+
+export function shopPrice(price: number, lang = "en") {
+  return lang === "ar" ? `${price} جنيه` : `${price.toLocaleString("en-US")} SDG`;
 }
 
 export function shopOrderMessage(product: ShopProduct, lang: string) {
   return lang === "ar"
-    ? `مرحباً بيتا بيتس، أود طلب ${product.name}\nالسعر: ${shopPrice(product.price)}`
+    ? `مرحباً بيتا بيتس، أود طلب ${shopName(product, lang)}\nالسعر: ${shopPrice(product.price, lang)}`
     : `Hello Peta Pets, I would like to order ${product.name}\nPrice: ${shopPrice(product.price)}`;
 }

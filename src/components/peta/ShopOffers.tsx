@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { SHOP_CATEGORIES, shopName, shopOrderMessage, shopPrice } from "@/data/shop";
+import { SHOP_CATEGORIES, shopName, shopPrice, type ShopProduct } from "@/data/shop";
 import { useI18n } from "@/i18n";
-import { CLINIC_WHATSAPP } from "@/utils/booking";
+import SupplyOrderSheet from "./SupplyOrderSheet";
 
 export default function ShopOffers() {
   const { pick, lang } = useI18n();
+  const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null);
 
   return (
     <section
@@ -32,15 +34,13 @@ export default function ShopOffers() {
                   <p className="num text-[15px] font-extrabold text-primary text-start" dir="ltr">
                     {shopPrice(product.price, lang)}
                   </p>
-                  <Button asChild className="mt-auto h-10 w-full rounded-xl px-4 text-[12.5px] font-extrabold hover:bg-secondary active:scale-[0.98] transition-all">
-                    <a
-                      href={`https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(shopOrderMessage(product, lang))}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${pick({ en: "Order on WhatsApp", ar: "طلب عبر واتساب" })} ${shopName(product, lang)}`}
-                    >
-                      {pick({ en: "Order on WhatsApp", ar: "طلب عبر واتساب" })}
-                    </a>
+                  <Button
+                    type="button"
+                    onClick={() => setSelectedProduct(product)}
+                    aria-label={`${pick({ en: "Order", ar: "طلب" })} ${shopName(product, lang)}`}
+                    className="mt-auto h-10 w-full rounded-xl px-4 text-[12.5px] font-extrabold hover:bg-secondary active:scale-[0.98] transition-all"
+                  >
+                    {pick({ en: "Order", ar: "طلب المنتج" })}
                   </Button>
                 </article>
               ))}
@@ -48,6 +48,12 @@ export default function ShopOffers() {
           </section>
         ))}
       </div>
+
+      <SupplyOrderSheet
+        key={selectedProduct?.name ?? "closed"}
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </section>
   );
 }

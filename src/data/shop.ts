@@ -80,3 +80,42 @@ export function shopOrderMessage(product: ShopProduct, lang: string) {
     ? `مرحباً بيتا بيتس، أود طلب ${shopName(product, lang)}\nالسعر: ${shopPrice(product.price, lang)}`
     : `Hello Peta Pets, I would like to order ${shopName(product, lang)}\nPrice: ${shopPrice(product.price)}`;
 }
+
+export function isValidWhatsAppPhone(phone: string) {
+  const trimmed = phone.trim();
+  if (!trimmed || /[^\d+\s()-]/.test(trimmed)) return false;
+  const digits = trimmed.replace(/\D/g, "");
+  return digits.length >= 9 && digits.length <= 15;
+}
+
+export type SupplyOrderDetails = {
+  product: ShopProduct;
+  qty: number;
+  name: string;
+  phone: string;
+  address: string;
+};
+
+export function shopFullOrderMessage({ product, qty, name, phone, address }: SupplyOrderDetails, lang: string) {
+  const itemName = shopName(product, lang);
+  const total = shopPrice(product.price * qty, lang);
+  return lang === "ar"
+    ? [
+        "مرحباً بيتا بيتس، أود تأكيد طلب مستلزمات:",
+        `المنتج: ${itemName}`,
+        `الكمية: ${qty}`,
+        `الإجمالي: ${total}`,
+        `الاسم: ${name.trim()}`,
+        `رقم الواتساب: ${phone.trim()}`,
+        `العنوان: ${address.trim()}`,
+      ].join("\n")
+    : [
+        "Hello Peta Pets, I would like to confirm a supplies order:",
+        `Product: ${itemName}`,
+        `Quantity: ${qty}`,
+        `Total: ${total}`,
+        `Full Name: ${name.trim()}`,
+        `WhatsApp Number: ${phone.trim()}`,
+        `Detailed Address: ${address.trim()}`,
+      ].join("\n");
+}

@@ -16,6 +16,12 @@ declare module "@/components/peta/BookingWizard" {
   export default function BookingWizard(props?: any): any;
   export function WhatsAppGlyph(props?: { className?: string }): any;
 }
+declare module "@/components/peta/ui" {
+  import type { ReactNode } from "react";
+  export function Sheet(props: { open: boolean; onClose: () => void; title?: string; children?: ReactNode }): ReactNode;
+  export function Icon(props: { name: string; className?: string }): ReactNode;
+  export function accentOf(accent?: string): any;
+}
 declare module "@/utils/booking" {
   export const CLINIC_PHONE: string;
   export const CLINIC_WHATSAPP: string;

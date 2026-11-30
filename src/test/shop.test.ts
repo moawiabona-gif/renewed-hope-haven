@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { SHOP_CATEGORIES, shopName, shopOrderMessage, shopPrice } from "@/data/shop";
+import {
+  SHOP_CATEGORIES,
+  isValidWhatsAppPhone,
+  shopFullOrderMessage,
+  shopName,
+  shopOrderMessage,
+  shopPrice,
+} from "@/data/shop";
 
 const expectedPrices: [string, number][] = [
   ["Alpha 1kg Kitten", 65000],
@@ -92,5 +99,27 @@ describe("Shop catalogue pricing", () => {
       expect(shopOrderMessage(product, lang)).toContain("ألفا 1 كيلو كيتن");
       expect(shopOrderMessage(product, lang)).toContain("65,000 SDG");
     }
+  });
+
+  it("validates WhatsApp phone numbers", () => {
+    expect(isValidWhatsAppPhone("+249991518076")).toBe(true);
+    expect(isValidWhatsAppPhone("0912345678")).toBe(true);
+    expect(isValidWhatsAppPhone("12345")).toBe(false);
+    expect(isValidWhatsAppPhone("abc123456789")).toBe(false);
+    expect(isValidWhatsAppPhone("")).toBe(false);
+  });
+
+  it("builds the full WhatsApp order message with quantity, total, and customer details", () => {
+    const product = { name: "Large Cage", nameAr: "قفص كبير", price: 80000 };
+    const msg = shopFullOrderMessage(
+      { product, qty: 2, name: "Mona Ali", phone: "+249912345678", address: "Riyadh, St 15, Bldg 4, Floor 2" },
+      "ar",
+    );
+    expect(msg).toContain("قفص كبير");
+    expect(msg).toContain("2");
+    expect(msg).toContain("160,000 SDG");
+    expect(msg).toContain("Mona Ali");
+    expect(msg).toContain("+249912345678");
+    expect(msg).toContain("Riyadh, St 15, Bldg 4, Floor 2");
   });
 });

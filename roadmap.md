@@ -1,5 +1,7 @@
 # Homepage app section
 
+- [x] Open a Supplies page from the المستلزمات card with three Arabic subcategory boxes, each showing only its own products.
+
 - [x] Reuse the shared original category card for all eight categories and remove the separate shop theme; verify prices, layout, and WhatsApp ordering.
 
 - [x] Match the supplies card icon to existing categories and verify Arabic names with SDG prices without changing other sections.

@@ -32,5 +32,5 @@ use the editor.
 - Home-screen support uses a static JSON manifest and PNG icons linked from the root head, without an app-shell service worker; offline caching is outside this feature's scope and must not affect previews.
 - Keep homepage app promotion in a dedicated presentation component using existing semantic tokens and shared buttons, so it does not change clinic workflows or the site's identity.
 - Restore saved language in a mount effect and persist only after restoration, so SSR matches the initial browser render and does not overwrite a returning visitor's preference.
-- Keep bilingual shop catalogue data separate from its presentation and open supplies inline from the final homepage category card, without a separate route; WhatsApp links do not write medicine-order records, so retail products do not alter clinic workflows.
+- Keep bilingual shop catalogue data separate from its presentation; the final homepage category card opens the /supplies route, whose subcategory lives in the `cat` search param so each product list is linkable and Back works; WhatsApp links do not write medicine-order records, so retail products do not alter clinic workflows.
 - Render all homepage category tiles through the shared CategoryCard using the original card-soft and icon styles, so new categories cannot drift from the clinic categories.

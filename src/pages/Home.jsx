@@ -11,7 +11,6 @@ import { WhatsAppGlyph } from '../components/peta/BookingWizard'
 import { share } from '../lib/share'
 import { CLINIC_WHATSAPP } from '../utils/booking'
 import AppSection from '../components/peta/AppSection'
-import ShopOffers from '../components/peta/ShopOffers'
 import CategoryCard from '../components/peta/CategoryCard'
 
 const HERO_IMG =
@@ -21,7 +20,6 @@ export default function Home() {
   const { t, pick, fmtPrice, lang, fmtDate } = useI18n()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
-  const [suppliesOpen, setSuppliesOpen] = useState(false)
   const { data: vaccinations } = useLiveShared('vaccinations', { order: 'nextDate' })
 
   const reminder = useMemo(() => {
@@ -153,13 +151,8 @@ export default function Home() {
               icon="bone"
               accent="teal"
               index={CATEGORIES.length}
-              expanded={suppliesOpen}
-              controls="supplies-view"
-              onClick={() => setSuppliesOpen((open) => !open)}
+              onClick={() => navigate('/supplies')}
             />
-          </div>
-          <div id="supplies-view" hidden={!suppliesOpen}>
-            {suppliesOpen && <ShopOffers />}
           </div>
         </section>
 

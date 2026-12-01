@@ -67,6 +67,17 @@ export const SHOP_CATEGORIES = [
   },
 ];
 
+// Order in which the Supplies page lists its subcategory boxes.
+export const SUPPLY_SUBCATEGORY_IDS = ["accessories", "dry-food", "cat-litter"];
+
+export function supplySubcategories() {
+  return SUPPLY_SUBCATEGORY_IDS.flatMap((id) => SHOP_CATEGORIES.filter((category) => category.id === id));
+}
+
+export function shopCategoryById(id: string | undefined) {
+  return SHOP_CATEGORIES.find((category) => category.id === id);
+}
+
 export function shopName(product: ShopProduct, _lang: string) {
   return product.nameAr ?? product.name;
 }

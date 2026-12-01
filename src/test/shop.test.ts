@@ -5,7 +5,9 @@ import {
   shopFullOrderMessage,
   shopName,
   shopOrderMessage,
+  shopCategoryById,
   shopPrice,
+  supplySubcategories,
 } from "@/data/shop";
 
 const expectedPrices: [string, number][] = [
@@ -121,5 +123,21 @@ describe("Shop catalogue pricing", () => {
     expect(msg).toContain("Mona Ali");
     expect(msg).toContain("+249912345678");
     expect(msg).toContain("Riyadh, St 15, Bldg 4, Floor 2");
+  });
+});
+describe("Supplies subcategories", () => {
+  it("lists the three boxes in Arabic only, accessories first", () => {
+    expect(supplySubcategories().map((category) => category.title.ar)).toEqual([
+      "الاكسسوارات",
+      "الدراي فود",
+      "الرملة",
+    ]);
+  });
+
+  it("shows only the chosen subcategory's products", () => {
+    expect(shopCategoryById("accessories")?.products).toHaveLength(28);
+    expect(shopCategoryById("dry-food")?.products).toHaveLength(6);
+    expect(shopCategoryById("cat-litter")?.products).toHaveLength(8);
+    expect(shopCategoryById("unknown")).toBeUndefined();
   });
 });

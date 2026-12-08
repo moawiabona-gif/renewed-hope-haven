@@ -18,12 +18,12 @@ export type Database = {
         Row: {
           address: string | null
           category: string
-          category_label: Json
+          category_label: NonNullable<Json>
           created_at: string
           customer_name: string
           date: string
           doctor_id: string
-          doctor_name: Json
+          doctor_name: NonNullable<Json>
           id: string
           legacy_creator_id: string | null
           location: string
@@ -37,21 +37,22 @@ export type Database = {
           price_type: string | null
           ref: string
           service_id: string
-          service_name: Json
+          service_name: NonNullable<Json>
           source: string | null
           status: string
           time: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category: string
-          category_label: Json
+          category_label: NonNullable<Json>
           created_at?: string
           customer_name: string
           date: string
           doctor_id: string
-          doctor_name: Json
+          doctor_name: NonNullable<Json>
           id?: string
           legacy_creator_id?: string | null
           location?: string
@@ -65,7 +66,7 @@ export type Database = {
           price_type?: string | null
           ref: string
           service_id: string
-          service_name: Json
+          service_name: NonNullable<Json>
           source?: string | null
           status?: string
           time: string
@@ -74,12 +75,12 @@ export type Database = {
         Update: {
           address?: string | null
           category?: string
-          category_label?: Json
+          category_label?: NonNullable<Json>
           created_at?: string
           customer_name?: string
           date?: string
           doctor_id?: string
-          doctor_name?: Json
+          doctor_name?: NonNullable<Json>
           id?: string
           legacy_creator_id?: string | null
           location?: string
@@ -93,7 +94,7 @@ export type Database = {
           price_type?: string | null
           ref?: string
           service_id?: string
-          service_name?: Json
+          service_name?: NonNullable<Json>
           source?: string | null
           status?: string
           time?: string
@@ -109,13 +110,14 @@ export type Database = {
           lang: string
           legacy_creator_id: string | null
           medicine_id: string
-          medicine_name: Json
+          medicine_name: NonNullable<Json>
           phone: string
           price: number | null
           price_label: string | null
           qty: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
@@ -123,7 +125,7 @@ export type Database = {
           lang?: string
           legacy_creator_id?: string | null
           medicine_id: string
-          medicine_name: Json
+          medicine_name: NonNullable<Json>
           phone: string
           price?: number | null
           price_label?: string | null
@@ -137,12 +139,106 @@ export type Database = {
           lang?: string
           legacy_creator_id?: string | null
           medicine_id?: string
-          medicine_name?: Json
+          medicine_name?: NonNullable<Json>
           phone?: string
           price?: number | null
           price_label?: string | null
           qty?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          due_date: string
+          id: string
+          is_read: boolean
+          pet_name: string
+          user_id: string
+          user_language: string
+          vaccination_id: string | null
+          vaccination_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          due_date: string
+          id?: string
+          is_read?: boolean
+          pet_name: string
+          user_id: string
+          user_language: string
+          vaccination_id?: string | null
+          vaccination_type: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          due_date?: string
+          id?: string
+          is_read?: boolean
+          pet_name?: string
+          user_id?: string
+          user_language?: string
+          vaccination_id?: string | null
+          vaccination_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_vaccination_id_fkey"
+            columns: ["vaccination_id"]
+            isOneToOne: false
+            referencedRelation: "vaccinations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          address: string
+          created_at: string
+          email: string
+          facebook_profile: string
+          full_name: string
+          id: string
+          items: NonNullable<Json>
+          status: string
+          total: number
+          user_id: string
+          user_language: string
+          whatsapp_number: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          created_at?: string
+          email: string
+          facebook_profile: string
+          full_name: string
+          id?: string
+          items: NonNullable<Json>
+          status?: string
+          total: number
+          user_id?: string
+          user_language?: string
+          whatsapp_number: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          email?: string
+          facebook_profile?: string
+          full_name?: string
+          id?: string
+          items?: NonNullable<Json>
+          status?: string
+          total?: number
+          user_id?: string
+          user_language?: string
+          whatsapp_number?: string
         }
         Relationships: []
       }
@@ -155,10 +251,13 @@ export type Database = {
           id: string
           name: string
           notes: string | null
+          photo_path: string | null
           type: string
           updated_at: string
+          user_id: string | null
           weight: string | null
         }
+        ComputedFields: never
         Insert: {
           age?: string | null
           breed?: string | null
@@ -167,8 +266,10 @@ export type Database = {
           id?: string
           name: string
           notes?: string | null
+          photo_path?: string | null
           type?: string
           updated_at?: string
+          user_id?: string | null
           weight?: string | null
         }
         Update: {
@@ -179,9 +280,80 @@ export type Database = {
           id?: string
           name?: string
           notes?: string | null
+          photo_path?: string | null
           type?: string
           updated_at?: string
+          user_id?: string | null
           weight?: string | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          category: string
+          id: string
+          name_ar: string
+          name_en: string
+          photo_url: string | null
+          price: number
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          id: string
+          name_ar: string
+          name_en: string
+          photo_url?: string | null
+          price: number
+        }
+        Update: {
+          category?: string
+          id?: string
+          name_ar?: string
+          name_en?: string
+          photo_url?: string | null
+          price?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          user_language: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string
+          id: string
+          user_language?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          user_language?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -194,10 +366,13 @@ export type Database = {
           notes: string | null
           pet_id: string | null
           pet_name: string | null
+          recorded_by: string | null
           updated_at: string
+          vaccination_type: string | null
           vaccine_id: string | null
           vaccine_name: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -206,7 +381,9 @@ export type Database = {
           notes?: string | null
           pet_id?: string | null
           pet_name?: string | null
+          recorded_by?: string | null
           updated_at?: string
+          vaccination_type?: string | null
           vaccine_id?: string | null
           vaccine_name?: Json | null
         }
@@ -218,7 +395,9 @@ export type Database = {
           notes?: string | null
           pet_id?: string | null
           pet_name?: string | null
+          recorded_by?: string | null
           updated_at?: string
+          vaccination_type?: string | null
           vaccine_id?: string | null
           vaccine_name?: Json | null
         }
@@ -237,10 +416,41 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_due_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_clinician: { Args: Record<PropertyKey, never>; Returns: boolean }
+      peta_reminder_body: {
+        Args: { _date: string; _lang: string; _pet: string; _type: string }
+        Returns: string
+      }
+      place_store_order: {
+        Args: {
+          _address: string
+          _email: string
+          _facebook: string
+          _items: Json
+          _language: string
+          _name: string
+          _phone: string
+        }
+        Returns: string
+      }
+      refresh_my_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "vet" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -367,6 +577,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "vet", "user"],
+    },
   },
 } as const

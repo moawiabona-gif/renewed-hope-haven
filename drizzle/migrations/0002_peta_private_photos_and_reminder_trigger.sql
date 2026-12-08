@@ -1,0 +1,5 @@
+CREATE POLICY "Owner uploads pet photos" ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='pet-photos' AND (storage.foldername(name))[1]=auth.uid()::text);
+CREATE POLICY "Owner or clinician views photos" ON storage.objects FOR SELECT TO authenticated USING(bucket_id='pet-photos' AND ((storage.foldername(name))[1]=auth.uid()::text OR public.is_clinician()));
+CREATE POLICY "Owner deletes photos" ON storage.objects FOR DELETE TO authenticated USING(bucket_id='pet-photos' AND (storage.foldername(name))[1]=auth.uid()::text);
+CREATE FUNCTION public.peta_vaccination_reminder() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN PERFORM public.create_due_notifications(); RETURN NEW; END $$;
+CREATE TRIGGER peta_new_vaccination_reminder AFTER INSERT ON public.vaccinations FOR EACH ROW EXECUTE FUNCTION public.peta_vaccination_reminder();

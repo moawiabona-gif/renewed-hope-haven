@@ -1,5 +1,16 @@
 # Homepage app section
 
+## Peta Pets accounts and care
+- [ ] Add bilingual sign-in, recovery, dashboard, and database language preferences.
+- [ ] Add owner-private pets with photos and vet-only vaccination recording.
+- [ ] Add seven-day in-app reminders and private notification inbox.
+- [ ] Add store, cart, and saved WhatsApp orders while preserving existing supplies.
+- [ ] Verify account, pet, notification, and order flows on mobile and desktop.
+- [ ] Enable Apple sign-in — waiting for owner's Apple Developer credentials.
+- [ ] Enable phone SMS delivery — waiting for phone provider configuration.
+- [ ] Assign veterinarian access — waiting for veterinarian email.
+- Facebook sign-in is unavailable in Lovable Cloud; use supported methods instead.
+
 - [x] Open a Supplies page from the المستلزمات card with three Arabic subcategory boxes, each showing only its own products.
 
 - [x] Reuse the shared original category card for all eight categories and remove the separate shop theme; verify prices, layout, and WhatsApp ordering.

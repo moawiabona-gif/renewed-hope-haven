@@ -8,6 +8,20 @@
       "when": 1795887743843,
       "tag": "0000_create_peta_pets_schema_and_import_records",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796744137480,
+      "tag": "0001_peta_owner_accounts_care_and_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796744269240,
+      "tag": "0002_peta_private_photos_and_reminder_trigger",
+      "breakpoints": true
     }
   ]
 }

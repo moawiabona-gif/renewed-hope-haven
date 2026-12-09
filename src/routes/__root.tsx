@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -9,7 +9,11 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Phone } from "lucide-react";
+import { Bell, LogIn, Phone, ShoppingBag, UserRound } from "lucide-react";
+import { AuthProvider, useAccountAuth } from "@/features/account/AuthProvider";
+import { CartProvider } from "@/features/store/CartProvider";
+import { accountQuery } from "@/features/account/account.functions";
+import { accountCopy } from "@/features/account/copy";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -130,6 +134,26 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function AccountControls() {
+  const { user } = useAccountAuth();
+  const { lang } = useI18n();
+  const c = accountCopy(lang);
+  const account = useQuery({ ...accountQuery(), enabled: !!user });
+  const unread = account.data?.notifications.filter((item) => !item.is_read).length ?? 0;
+  return (
+    <div className="flex items-center gap-1.5">
+      <Link to="/store" className="grid size-9 place-items-center rounded-full border border-input bg-muted text-foreground" aria-label={c.store}><ShoppingBag className="size-4" /></Link>
+      {user ? <>
+        <Link to="/notifications" className="relative grid size-9 place-items-center rounded-full border border-input bg-muted text-foreground" aria-label={c.notifications}>
+          <Bell className="size-4" />
+          {unread > 0 && <span className="num absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">{unread}</span>}
+        </Link>
+        <Link to="/dashboard" className="grid size-9 place-items-center rounded-full border border-input bg-muted text-foreground" aria-label={c.dashboard}><UserRound className="size-4" /></Link>
+      </> : <Link to="/auth" className="grid size-9 place-items-center rounded-full border border-input bg-muted text-foreground" aria-label={c.login}><LogIn className="size-4" /></Link>}
+    </div>
+  );
+}
+
 function MobileHeader() {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -140,6 +164,7 @@ function MobileHeader() {
           <Logo size={34} />
         </button>
         <div className="flex items-center gap-1.5">
+          <AccountControls />
           <LangToggle />
           <a
             href={`tel:${CLINIC_PHONE}`}
@@ -199,7 +224,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <AppShell />
+        <AuthProvider>
+          <CartProvider>
+            <AppShell />
+          </CartProvider>
+        </AuthProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

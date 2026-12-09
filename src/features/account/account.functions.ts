@@ -1,7 +1,20 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { queryOptions } from '@tanstack/react-query';
-export const readAccount = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+import type { Database } from '@/integrations/supabase/types';
+
+export type AccountPet = Database['public']['Tables']['pets']['Row'] & { photoUrl: string | null };
+export type AccountData = {
+ userId: string;
+ profile: Database['public']['Tables']['profiles']['Row'] | null;
+ pets: AccountPet[];
+ vaccinations: Database['public']['Tables']['vaccinations']['Row'][];
+ notifications: Database['public']['Tables']['notifications']['Row'][];
+ orders: Database['public']['Tables']['orders']['Row'][];
+ isVet: boolean;
+};
+
+export const readAccount = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context}): Promise<AccountData>=>{
  const sb=context.supabase;
  const refresh=await sb.rpc('refresh_my_notifications'); if(refresh.error) throw refresh.error;
  const results=await Promise.all([sb.from('profiles').select('*').eq('id',context.userId).single(),sb.from('pets').select('*').order('created_at',{ascending:false}),sb.from('vaccinations').select('*').order('date',{ascending:false}),sb.from('notifications').select('*').order('created_at',{ascending:false}),sb.from('orders').select('*').eq('user_id',context.userId).order('created_at',{ascending:false}),sb.from('user_roles').select('role').eq('user_id',context.userId)]);

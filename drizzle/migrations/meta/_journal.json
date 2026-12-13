@@ -22,6 +22,20 @@
       "when": 1796744269240,
       "tag": "0002_peta_private_photos_and_reminder_trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797127788431,
+      "tag": "0003_clinic_reports_and_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797127875246,
+      "tag": "0004_align_supply_categories",
+      "breakpoints": true
     }
   ]
 }

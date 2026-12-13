@@ -29,3 +29,12 @@
 - [ ] Activate the download button — waiting for the user's download URL.
 - [x] Publish the corrected name so visitors see it.
 - [ ] Tighten database access rules on bookings, pets, med_orders and vaccinations — waiting for the user's go-ahead.
+## December 13 uploaded updates
+- [ ] Finish accounts, pets, vaccinations, notification inbox and saved orders; resolve existing preview errors.
+- [ ] Apply final bilingual supplies catalogue, four tabs, medicine consultation-only rules and delivery/payment details.
+- [ ] Add public Lost & Found with private report management, filters and latest reports.
+- [ ] Add announcement bar, new badges and expiring offers.
+- [ ] Add bilingual About, Privacy, Contact and footer/menu links; remove reviews and fix clinic text.
+- [ ] Add authenticated admin price, offer and report management.
+- [ ] Verify mobile/desktop, signed-in flows and tests.
+- [ ] Confirm exact clinic map location — waiting for owner address.

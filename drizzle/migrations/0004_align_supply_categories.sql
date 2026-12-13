@@ -1,0 +1,4 @@
+ALTER TABLE public.products DROP CONSTRAINT products_category_check;
+ALTER TABLE public.products ADD CONSTRAINT products_category_check CHECK(category IN ('cat-food','vitamins','treatments','accessories','dry-food','cat-litter','medicines'));
+CREATE OR REPLACE FUNCTION public.validate_vaccination_species() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF NEW.vaccination_type='triple' AND NOT EXISTS(SELECT 1 FROM public.pets WHERE id=NEW.pet_id AND type='cat') THEN RAISE EXCEPTION 'Triple vaccine record requires a cat'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER vaccination_species BEFORE INSERT ON public.vaccinations FOR EACH ROW EXECUTE FUNCTION public.validate_vaccination_species();

@@ -102,6 +102,37 @@ export type Database = {
         }
         Relationships: []
       }
+      clinic_offers: {
+        Row: {
+          category: string
+          description_ar: string
+          description_en: string
+          expires_at: string
+          id: string
+          title_ar: string
+          title_en: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          description_ar?: string
+          description_en?: string
+          expires_at: string
+          id?: string
+          title_ar: string
+          title_en: string
+        }
+        Update: {
+          category?: string
+          description_ar?: string
+          description_en?: string
+          expires_at?: string
+          id?: string
+          title_ar?: string
+          title_en?: string
+        }
+        Relationships: []
+      }
       med_orders: {
         Row: {
           created_at: string
@@ -200,6 +231,8 @@ export type Database = {
         Row: {
           address: string
           created_at: string
+          delivery_fee: number
+          delivery_region: string
           email: string
           facebook_profile: string
           full_name: string
@@ -215,6 +248,8 @@ export type Database = {
         Insert: {
           address: string
           created_at?: string
+          delivery_fee?: number
+          delivery_region?: string
           email: string
           facebook_profile: string
           full_name: string
@@ -229,6 +264,8 @@ export type Database = {
         Update: {
           address?: string
           created_at?: string
+          delivery_fee?: number
+          delivery_region?: string
           email?: string
           facebook_profile?: string
           full_name?: string
@@ -239,6 +276,61 @@ export type Database = {
           user_id?: string
           user_language?: string
           whatsapp_number?: string
+        }
+        Relationships: []
+      }
+      pet_reports: {
+        Row: {
+          color: string
+          consent: boolean
+          created_at: string
+          date: string
+          description: string
+          gender: string
+          id: string
+          location: string
+          pet_name: string
+          pet_type: string
+          phone: string
+          photo_url: string | null
+          reward: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color: string
+          consent: boolean
+          created_at?: string
+          date: string
+          description: string
+          gender?: string
+          id?: string
+          location: string
+          pet_name?: string
+          pet_type: string
+          phone: string
+          photo_url?: string | null
+          reward?: string
+          status: string
+          user_id?: string
+        }
+        Update: {
+          color?: string
+          consent?: boolean
+          created_at?: string
+          date?: string
+          description?: string
+          gender?: string
+          id?: string
+          location?: string
+          pet_name?: string
+          pet_type?: string
+          phone?: string
+          photo_url?: string | null
+          reward?: string
+          status?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -291,28 +383,37 @@ export type Database = {
       products: {
         Row: {
           category: string
+          consultation_only: boolean
           id: string
+          is_active: boolean
           name_ar: string
           name_en: string
           photo_url: string | null
           price: number
+          published_at: string
         }
         ComputedFields: never
         Insert: {
           category: string
+          consultation_only?: boolean
           id: string
+          is_active?: boolean
           name_ar: string
           name_en: string
           photo_url?: string | null
           price: number
+          published_at?: string
         }
         Update: {
           category?: string
+          consultation_only?: boolean
           id?: string
+          is_active?: boolean
           name_ar?: string
           name_en?: string
           photo_url?: string | null
           price?: number
+          published_at?: string
         }
         Relationships: []
       }
@@ -335,6 +436,25 @@ export type Database = {
           display_name?: string
           id?: string
           user_language?: string
+        }
+        Relationships: []
+      }
+      service_prices: {
+        Row: {
+          price: number
+          service_id: string
+          starting_from: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          price: number
+          service_id: string
+          starting_from?: boolean
+        }
+        Update: {
+          price?: number
+          service_id?: string
+          starting_from?: boolean
         }
         Relationships: []
       }
@@ -430,6 +550,19 @@ export type Database = {
       is_clinician: { Args: Record<PropertyKey, never>; Returns: boolean }
       peta_reminder_body: {
         Args: { _date: string; _lang: string; _pet: string; _type: string }
+        Returns: string
+      }
+      place_delivery_order: {
+        Args: {
+          _address: string
+          _email: string
+          _facebook: string
+          _items: Json
+          _language: string
+          _name: string
+          _phone: string
+          _region: string
+        }
         Returns: string
       }
       place_store_order: {

@@ -18,8 +18,7 @@ declare module "@/components/peta/BookingWizard" {
 }
 declare module "@/components/peta/ui" {
   import type { ReactNode } from "react";
-  export function Sheet(props: { open: boolean; onClose: () => void; title?: string; size?: 'md' | 'lg'; children?: ReactNode }): ReactNode;
-  export function EmptyState(props: { icon?: ReactNode; title: string; text?: string; action?: ReactNode }): ReactNode;
+  export function Sheet(props: { open: boolean; onClose: () => void; title?: string; children?: ReactNode }): ReactNode;
   export function Icon(props: { name: string; className?: string }): ReactNode;
   export function accentOf(accent?: string): any;
 }

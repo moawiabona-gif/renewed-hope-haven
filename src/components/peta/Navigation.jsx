@@ -1,8 +1,6 @@
 import { NavLink, useLocation } from '../../lib/router-compat'
-import { Home, LayoutGrid, Stethoscope, CalendarCheck, User, Phone, Globe, ShoppingBag, LayoutDashboard, LogIn } from 'lucide-react'
+import { Home, LayoutGrid, Stethoscope, CalendarCheck, User, Phone, Globe } from 'lucide-react'
 import { useI18n } from '../../i18n'
-import { useAccountAuth } from '@/features/account/AuthProvider'
-import { accountCopy } from '@/features/account/copy'
 import Logo from './Logo'
 import { CLINIC_PHONE } from '../../utils/booking'
 
@@ -17,12 +15,15 @@ const TABS = [
 export function LangToggle({ className = '' }) {
   const { lang, setLang, t } = useI18n()
   return (
-    <div className={`inline-flex h-9 items-center gap-1 rounded-full border border-white/12 bg-white/5 px-2 text-[11px] font-extrabold text-white ${className}`} aria-label={t('profile.languageTitle')}>
+    <button
+      type="button"
+      onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
+      className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-white/12 bg-white/5 text-[11.5px] font-extrabold text-white hover:border-primary/60 hover:text-primary transition-colors ${className}`}
+      aria-label={t('profile.languageTitle')}
+    >
       <Globe className="w-3.5 h-3.5 text-primary" strokeWidth={2.2} />
-      <button type="button" onClick={() => setLang('ar')} className={lang === 'ar' ? 'text-primary' : 'text-white'}>عربي</button>
-      <span className="text-[#6E6E73]">|</span>
-      <button type="button" onClick={() => setLang('en')} className={lang === 'en' ? 'text-primary' : 'text-white'}>English</button>
-    </div>
+      {lang === 'ar' ? 'EN' : 'عربي'}
+    </button>
   )
 }
 
@@ -56,10 +57,8 @@ export function BottomBar() {
 }
 
 export function Sidebar() {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const { pathname } = useLocation()
-  const { user } = useAccountAuth()
-  const c = accountCopy(lang)
   return (
     <aside className="hidden md:flex md:w-[248px] shrink-0 flex-col border-e border-white/8 bg-[#0c0c0e] px-4 py-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">
       <div className="px-1 mb-7">
@@ -84,10 +83,6 @@ export function Sidebar() {
             </NavLink>
           )
         })}
-      </nav>
-      <nav className="mt-5 space-y-1 border-t border-white/8 pt-4" aria-label={c.dashboard}>
-        <NavLink to="/store" className={`flex items-center gap-3 h-11 px-3 rounded-xl text-[13.5px] font-bold ${pathname.startsWith('/store') ? 'bg-primary/12 text-primary border border-primary/25' : 'border border-transparent text-[#A1A1A6] hover:bg-white/5 hover:text-white'}`}><ShoppingBag className="w-[18px] h-[18px]" />{c.store}</NavLink>
-        <NavLink to={user ? '/dashboard' : '/auth'} className={`flex items-center gap-3 h-11 px-3 rounded-xl text-[13.5px] font-bold ${pathname.startsWith(user ? '/dashboard' : '/auth') ? 'bg-primary/12 text-primary border border-primary/25' : 'border border-transparent text-[#A1A1A6] hover:bg-white/5 hover:text-white'}`}>{user ? <LayoutDashboard className="w-[18px] h-[18px]" /> : <LogIn className="w-[18px] h-[18px]" />}{user ? c.dashboard : c.login}</NavLink>
       </nav>
 
       <div className="mt-auto space-y-2">

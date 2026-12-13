@@ -1,9 +1,7 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import Profile from "@/pages/Profile";
 
 export const Route = createFileRoute("/profile")({
-  beforeLoad: () => {
-    throw redirect({ to: "/dashboard", replace: true });
-  },
   head: () => ({
     meta: [
       { title: "My Pets & Profile — Peta Pets" },
@@ -14,4 +12,5 @@ export const Route = createFileRoute("/profile")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  component: Profile,
 });

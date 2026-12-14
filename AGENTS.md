@@ -34,3 +34,6 @@ use the editor.
 - Restore saved language in a mount effect and persist only after restoration, so SSR matches the initial browser render and does not overwrite a returning visitor's preference.
 - Keep bilingual shop catalogue data separate from its presentation; the final homepage category card opens the /supplies route, whose subcategory lives in the `cat` search param so each product list is linkable and Back works; WhatsApp links do not write medicine-order records, so retail products do not alter clinic workflows.
 - Render all homepage category tiles through the shared CategoryCard using the original card-soft and icon styles, so new categories cannot drift from the clinic categories.
+- Catalogue consumers accept readonly ShopProduct arrays, and cross-category flattening specifies ShopProduct explicitly, so immutable heterogeneous category tuples remain type-safe.
+
+- Footer destinations must exist in the file route tree; retain unfinished destinations as non-clickable labels until their real pages are added, avoiding dead links.

@@ -4,7 +4,7 @@ import { shopName, shopPrice, type ShopProduct } from "@/data/shop";
 import { useI18n } from "@/i18n";
 import SupplyOrderSheet from "./SupplyOrderSheet";
 
-export default function ShopOffers({ products }: { products: ShopProduct[] }) {
+export default function ShopOffers({ products }: { products: readonly ShopProduct[] }) {
   const { pick, lang } = useI18n();
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null);
 

@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SuppliesPage from "@/components/peta/SuppliesPage";
+import { catalogQuery } from "@/features/store/catalog.functions";
 
 export const Route = createFileRoute("/supplies")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery()),
   validateSearch: (search: Record<string, unknown>): { cat?: string } => {
     const cat = search["cat"];
     return typeof cat === "string" && cat ? { cat } : {};

@@ -35,6 +35,6 @@
 - [ ] Add public Lost & Found with private report management, filters and latest reports.
 - [ ] Add announcement bar, new badges and expiring offers.
 - [ ] Add bilingual About, Privacy, Contact and footer/menu links; remove reviews and fix clinic text.
-- [ ] Add authenticated admin price, offer and report management.
+- [ ] Add PIN-protected admin product, service-price, booking and order management; verify wrong-PIN lockout and live store updates.
 - [ ] Verify mobile/desktop, signed-in flows and tests.
 - [ ] Confirm exact clinic map location — waiting for owner address.

@@ -7,7 +7,7 @@ import { share } from '../../lib/share'
 export function priceLabelOf(service, t, fmtPrice) {
   if (service.negotiable) return t('common.byAgreement')
   if (service.price == null) return t('common.priceOnRequest')
-  return fmtPrice(service.price)
+  return `${service.startingFrom ? `${t('common.startingFrom')} ` : ''}${fmtPrice(service.price)}`
 }
 
 function Chip({ icon, children, tone = 'muted' }) {

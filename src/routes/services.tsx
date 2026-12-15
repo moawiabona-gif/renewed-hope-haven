@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Services from "@/pages/Services";
+import { servicePricesQuery } from "@/features/content/prices.functions";
 
 export const Route = createFileRoute("/services")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(servicePricesQuery()),
   head: () => ({
     meta: [
       { title: "Services & Medicines — Peta Pets" },

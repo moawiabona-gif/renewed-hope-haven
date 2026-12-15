@@ -20,6 +20,7 @@ import { WhatsAppGlyph } from "@/components/peta/BookingWizard";
 import { share } from "@/lib/share";
 import { CLINIC_PHONE, CLINIC_WHATSAPP } from "@/utils/booking";
 import { useLocation, useNavigate } from "@/lib/router-compat";
+import { AdminAccessProvider, useAdminLogoClick } from "@/features/admin/AdminAccess";
 
 function NotFoundComponent() {
   return (
@@ -133,10 +134,18 @@ function RootShell({ children }: { children: ReactNode }) {
 function MobileHeader() {
   const { t } = useI18n();
   const navigate = useNavigate();
+  const registerLogoClick = useAdminLogoClick();
   return (
     <header className="md:hidden shrink-0 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 px-4 bg-[rgb(var(--color-bg))]/92 backdrop-blur border-b border-white/8">
       <div className="flex items-center justify-between gap-2">
-        <button type="button" onClick={() => navigate("/")} className="ring-focus rounded-xl">
+        <button
+          type="button"
+          onClick={() => {
+            registerLogoClick();
+            navigate("/");
+          }}
+          className="ring-focus rounded-xl"
+        >
           <Logo size={34} />
         </button>
         <div className="flex items-center gap-1.5">

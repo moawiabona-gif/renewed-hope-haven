@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useSearchParams } from '../lib/router-compat'
+import { servicePricesQuery } from '../features/content/prices.functions'
+import { mergeServicePrices } from '../features/admin/rules'
 import { Search, X } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { CATEGORIES, SERVICES } from '../data/clinic'
@@ -9,6 +12,8 @@ import OrderSheet from '../components/peta/OrderSheet'
 
 export default function Services() {
   const { t, pick } = useI18n()
+  const { data: priceRows = [] } = useQuery(servicePricesQuery())
+  const pricedServices = useMemo(() => mergeServicePrices(SERVICES, priceRows), [priceRows])
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const cat = params.get('cat') || 'all'
@@ -33,13 +38,13 @@ export default function Services() {
 
   const list = useMemo(() => {
     const q = query.toLowerCase().trim()
-    return SERVICES.filter((s) => {
+    return pricedServices.filter((s) => {
       if (cat !== 'all' && s.cat !== cat) return false
       if (!q) return true
       const hay = `${s.name.ar} ${s.name.en} ${s.desc.ar} ${s.desc.en}`.toLowerCase()
       return hay.includes(q)
     })
-  }, [cat, query])
+  }, [cat, query, pricedServices])
 
   const grouped = useMemo(() => {
     const map = new Map()

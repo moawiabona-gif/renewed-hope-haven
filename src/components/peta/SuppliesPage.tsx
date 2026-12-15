@@ -1,13 +1,30 @@
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
-import { shopCategoryById, supplySubcategories } from "@/data/shop";
+import { useQuery } from "@tanstack/react-query";
+import { SHOP_CATEGORIES } from "@/data/shop";
 import { useI18n } from "@/i18n";
+import { catalogQuery } from "@/features/store/catalog.functions";
+import { activeShopProducts } from "@/features/store/catalog";
 import ShopOffers from "./ShopOffers";
 
 const SUPPLIES_TITLE = "المستلزمات";
 
 export default function SuppliesPage({ categoryId }: { categoryId?: string }) {
   const { pick } = useI18n();
-  const category = shopCategoryById(categoryId);
+  const { data: catalog = [] } = useQuery(catalogQuery());
+  const products = useMemo(() => activeShopProducts(catalog), [catalog]);
+  const categories = useMemo(
+    () => SHOP_CATEGORIES.map((category) => ({
+      id: category.id,
+      title: category.title,
+      products: products.filter((product) => {
+        const source = catalog.find((row) => row.id === product.id);
+        return source?.category === category.id;
+      }),
+    })),
+    [catalog, products],
+  );
+  const category = categories.find((entry) => entry.id === categoryId);
 
   return (
     <div className="px-4 md:px-8 pt-4 md:pt-7 pb-8 text-foreground">
@@ -35,7 +52,7 @@ export default function SuppliesPage({ categoryId }: { categoryId?: string }) {
               </h1>
             </header>
             <nav aria-label={SUPPLIES_TITLE} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {supplySubcategories().map((sub, i) => (
+              {categories.map((sub, i) => (
                 <Link
                   key={sub.id}
                   to="/supplies"

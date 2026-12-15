@@ -3,6 +3,7 @@ import { Home, LayoutGrid, Stethoscope, CalendarCheck, User, Phone, Globe } from
 import { useI18n } from '../../i18n'
 import Logo from './Logo'
 import { CLINIC_PHONE } from '../../utils/booking'
+import { useAdminLogoClick } from '../../features/admin/AdminAccess'
 
 const TABS = [
   { to: '/', key: 'nav.home', icon: Home, end: true },
@@ -59,11 +60,12 @@ export function BottomBar() {
 export function Sidebar() {
   const { t } = useI18n()
   const { pathname } = useLocation()
+  const registerLogoClick = useAdminLogoClick()
   return (
     <aside className="hidden md:flex md:w-[248px] shrink-0 flex-col border-e border-white/8 bg-[#0c0c0e] px-4 py-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">
-      <div className="px-1 mb-7">
+      <button type="button" onClick={registerLogoClick} className="mx-1 mb-7 self-start rounded-xl ring-focus" aria-label="Peta Pets">
         <Logo size={40} />
-      </div>
+      </button>
       <nav className="space-y-1">
         {TABS.map(({ to, key, icon: Cmp, end }) => {
           const active = end ? pathname === to : pathname.startsWith(to)

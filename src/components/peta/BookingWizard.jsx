@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Check, CalendarCheck, ChevronLeft, ChevronRight, Send, ShieldCheck, PawPrint, User, MapPin } from 'lucide-react'
+import { servicePricesQuery } from '../../features/content/prices.functions'
+import { mergeServicePrices } from '../../features/admin/rules'
 import { useI18n } from '../../i18n'
 import { useLiveShared } from '../../lib/useLive'
 import { CATEGORIES, DOCTORS, DOCTOR_ANY, SERVICES, SERVICE_BY_ID, CATEGORY_BY_ID } from '../../data/clinic'
@@ -46,7 +49,9 @@ function StepHead({ n, title, icon: Cmp }) {
 
 export default function BookingWizard({ initialService, initialDoctor, onDone }) {
   const { t, pick, fmtPrice, fmtDate, lang } = useI18n()
-  const preset = initialService ? SERVICE_BY_ID[initialService] : null
+  const { data: priceRows = [] } = useQuery(servicePricesQuery())
+  const services = useMemo(() => mergeServicePrices(SERVICES, priceRows), [priceRows])
+  const preset = initialService ? services.find((item) => item.id === initialService) : null
 
   const [serviceId, setServiceId] = useState(preset?.id || '')
   const [doctorId, setDoctorId] = useState(initialDoctor && initialDoctor !== 'any' ? initialDoctor : 'any')
@@ -66,7 +71,7 @@ export default function BookingWizard({ initialService, initialDoctor, onDone })
 
   const { data: pets } = useLiveShared('pets', { order: '-createdAt' })
   const days = useMemo(() => nextDays(21), [])
-  const service = serviceId ? SERVICE_BY_ID[serviceId] : null
+  const service = serviceId ? services.find((item) => item.id === serviceId) : null
   const doctor = DOCTORS.find((d) => d.id === doctorId) || DOCTOR_ANY
 
   const slots = useMemo(() => {
@@ -91,7 +96,7 @@ export default function BookingWizard({ initialService, initialDoctor, onDone })
 
   const chooseService = (id) => {
     setServiceId(id)
-    const s = SERVICE_BY_ID[id]
+    const s = services.find((item) => item.id === id)
     if (s?.place === 'home') setLocation('home')
   }
 
@@ -248,7 +253,7 @@ export default function BookingWizard({ initialService, initialDoctor, onDone })
               </option>
               {CATEGORIES.filter((c) => BOOKABLE_CATS.includes(c.id)).map((c) => (
                 <optgroup key={c.id} label={pick(c.label)} className="bg-[#1C1C1E]">
-                  {SERVICES.filter((s) => s.cat === c.id).map((s) => (
+                  {services.filter((s) => s.cat === c.id).map((s) => (
                     <option key={s.id} value={s.id} className="bg-[#1C1C1E]">
                       {pick(s.name)}
                       {s.price != null

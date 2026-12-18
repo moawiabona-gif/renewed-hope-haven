@@ -37,3 +37,4 @@ use the editor.
 - Catalogue consumers accept readonly ShopProduct arrays, and cross-category flattening specifies ShopProduct explicitly, so immutable heterogeneous category tuples remain type-safe.
 
 - Footer destinations must exist in the file route tree; retain unfinished destinations as non-clickable labels until their real pages are added, avoiding dead links.
+- Admin changes use server-verified PIN sessions and privileged server functions, while customer pages read the live Cloud catalogue and service prices; this keeps credentials off the client and makes edits visible without code changes.

@@ -20,4 +20,10 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/supplies").at(-1)?.routeId).toBe("/supplies");
   });
+
+  it("matches the PIN-protected Admin page at /admin", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/admin").at(-1)?.routeId).toBe("/admin");
+  });
 });

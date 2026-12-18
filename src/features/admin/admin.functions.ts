@@ -44,9 +44,9 @@ export const readAdminDashboard = createServerFn({ method: "GET" }).handler(asyn
   const [products, servicePrices, bookings, orders, medicineOrders] = await Promise.all([
     readEveryRow((from, to) => supabase.from("products").select("*").order("category").order("id").range(from, to)),
     readEveryRow((from, to) => supabase.from("service_prices").select("*").order("service_id").range(from, to)),
-    readEveryRow((from, to) => supabase.from("bookings").select("*").order("created_at", { ascending: false }).range(from, to)),
-    readEveryRow((from, to) => supabase.from("orders").select("*").order("created_at", { ascending: false }).range(from, to)),
-    readEveryRow((from, to) => supabase.from("med_orders").select("*").order("created_at", { ascending: false }).range(from, to)),
+    readEveryRow((from, to) => supabase.from("bookings").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
+    readEveryRow((from, to) => supabase.from("orders").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
+    readEveryRow((from, to) => supabase.from("med_orders").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
   ]);
   return { products, servicePrices, bookings, orders, medicineOrders };
 });

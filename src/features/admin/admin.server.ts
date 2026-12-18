@@ -18,7 +18,7 @@ function sessionConfig() {
     cookie: {
       httpOnly: true,
       secure: true,
-      sameSite: "strict" as const,
+      sameSite: "none" as const,
       path: "/",
     },
   };

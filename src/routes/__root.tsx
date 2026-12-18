@@ -145,6 +145,7 @@ function MobileHeader() {
             navigate("/");
           }}
           className="ring-focus rounded-xl"
+          aria-label="Peta Pets"
         >
           <Logo size={34} />
         </button>
@@ -208,7 +209,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <AppShell />
+        <AdminAccessProvider>
+          <AppShell />
+        </AdminAccessProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

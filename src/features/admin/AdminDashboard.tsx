@@ -171,13 +171,16 @@ export default function AdminDashboard() {
       {tab === "prices" && (
         <section className="space-y-2.5">
           <h2 className="mb-3 text-[16px] font-extrabold">{pick({ en: "Edit service prices", ar: "تعديل أسعار الخدمات" })}</h2>
-          {SERVICES.map((service) => (
-            <ServicePriceRow
-              key={`${service.id}-${data.servicePrices.find((row) => row.service_id === service.id)?.price ?? "base"}`}
-              service={service}
-              saved={data.servicePrices.find((row) => row.service_id === service.id)}
-            />
-          ))}
+          {SERVICES.map((service) => {
+            const saved = data.servicePrices.find((row) => row.service_id === service.id);
+            return (
+              <ServicePriceRow
+                key={`${service.id}-${saved?.price ?? "base"}`}
+                service={service}
+                {...(saved ? { saved } : {})}
+              />
+            );
+          })}
         </section>
       )}
 

@@ -18,9 +18,20 @@ declare module "@/components/peta/BookingWizard" {
 }
 declare module "@/components/peta/ui" {
   import type { ReactNode } from "react";
-  export function Sheet(props: { open: boolean; onClose: () => void; title?: string; children?: ReactNode }): ReactNode;
+  export function Sheet(props: { open: boolean; onClose: () => void; title?: string; children?: ReactNode; size?: "md" | "lg" }): ReactNode;
   export function Icon(props: { name: string; className?: string }): ReactNode;
+  export function EmptyState(props: { icon?: ReactNode; title: string; text?: string; action?: ReactNode }): ReactNode;
+  export function StatusPill(props: { status: string; label: string; className?: string }): ReactNode;
   export function accentOf(accent?: string): any;
+}
+declare module "@/data/clinic" {
+  export type ClinicService = {
+    id: string;
+    name: { ar: string; en: string };
+    price: number | null;
+    negotiable?: boolean;
+  };
+  export const SERVICES: ClinicService[];
 }
 declare module "@/utils/booking" {
   export const CLINIC_PHONE: string;

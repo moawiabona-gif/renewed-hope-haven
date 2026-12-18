@@ -20,6 +20,7 @@ import { useI18n } from "@/i18n";
 import { SERVICES } from "@/data/clinic";
 import { shopPrice } from "@/data/shop";
 import { logoutAdmin, readAdminDashboard, deleteProduct } from "./admin.functions";
+import { setAdminSession } from "./session";
 import type { Product } from "@/features/store/catalog.functions";
 import ProductForm from "./ProductForm";
 import ServicePriceRow from "./ServicePriceRow";
@@ -71,6 +72,7 @@ export default function AdminDashboard() {
 
   const signOut = async () => {
     await logout();
+    setAdminSession(undefined);
     queryClient.removeQueries({ queryKey: ["admin-dashboard"] });
     queryClient.setQueryData(["admin-session"], { unlocked: false });
     await navigate({ to: "/" });

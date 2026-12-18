@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { attachAdminSession } from "./session.middleware";
 import {
   closeAdminSession,
   hasAdminSession,
@@ -12,15 +13,16 @@ import {
   servicePriceSchema,
 } from "./rules";
 
-export const readAdminSession = createServerFn({ method: "GET" }).handler(async () => ({
+export const readAdminSession = createServerFn({ method: "GET" }).middleware([attachAdminSession]).handler(async () => ({
   unlocked: await hasAdminSession(),
 }));
 
 export const loginAdmin = createServerFn({ method: "POST" })
+  .middleware([attachAdminSession])
   .inputValidator((input) => z.object({ pin: z.string().regex(/^\d{4}$/) }).parse(input))
   .handler(async ({ data }) => unlockAdmin(data.pin));
 
-export const logoutAdmin = createServerFn({ method: "POST" }).handler(async () => {
+export const logoutAdmin = createServerFn({ method: "POST" }).middleware([attachAdminSession]).handler(async () => {
   await closeAdminSession();
   return { ok: true };
 });
@@ -39,7 +41,7 @@ async function readEveryRow<T>(
   }
 }
 
-export const readAdminDashboard = createServerFn({ method: "GET" }).handler(async () => {
+export const readAdminDashboard = createServerFn({ method: "GET" }).middleware([attachAdminSession]).handler(async () => {
   const supabase = await requireAdmin();
   const [products, servicePrices, bookings, orders, medicineOrders] = await Promise.all([
     readEveryRow((from, to) => supabase.from("products").select("*").order("category").order("id").range(from, to)),
@@ -52,6 +54,7 @@ export const readAdminDashboard = createServerFn({ method: "GET" }).handler(asyn
 });
 
 export const createProduct = createServerFn({ method: "POST" })
+  .middleware([attachAdminSession])
   .inputValidator((input) => productFieldsSchema.parse(input))
   .handler(async ({ data }) => {
     const supabase = await requireAdmin();
@@ -70,6 +73,7 @@ export const createProduct = createServerFn({ method: "POST" })
   });
 
 export const updateProduct = createServerFn({ method: "POST" })
+  .middleware([attachAdminSession])
   .inputValidator((input) => productUpdateSchema.parse(input))
   .handler(async ({ data }) => {
     const supabase = await requireAdmin();
@@ -88,6 +92,7 @@ export const updateProduct = createServerFn({ method: "POST" })
   });
 
 export const deleteProduct = createServerFn({ method: "POST" })
+  .middleware([attachAdminSession])
   .inputValidator((input) => z.object({ id: z.string().min(1).max(120) }).parse(input))
   .handler(async ({ data }) => {
     const supabase = await requireAdmin();
@@ -97,6 +102,7 @@ export const deleteProduct = createServerFn({ method: "POST" })
   });
 
 export const saveServicePrice = createServerFn({ method: "POST" })
+  .middleware([attachAdminSession])
   .inputValidator((input) => servicePriceSchema.parse(input))
   .handler(async ({ data }) => {
     const supabase = await requireAdmin();

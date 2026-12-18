@@ -1,6 +1,7 @@
 import {
   clearSession,
   getRequestIP,
+  sealSession,
   setResponseHeader,
   updateSession,
   useSession,
@@ -14,6 +15,7 @@ function sessionConfig() {
   return {
     password,
     name: "peta_admin",
+    sessionHeader: "x-peta-admin-session",
     maxAge: SESSION_HOURS * 60 * 60,
     cookie: {
       httpOnly: true,
@@ -89,5 +91,5 @@ export async function unlockAdmin(pin: string) {
   const { error } = await supabaseAdmin.from("admin_pin_attempts").delete().eq("ip_hash", ipHash);
   if (error) throw error;
   await updateSession(sessionConfig(), { admin: true });
-  return { ok: true as const };
+  return { ok: true as const, token: await sealSession(sessionConfig()) };
 }

@@ -38,3 +38,4 @@ use the editor.
 
 - Footer destinations must exist in the file route tree; retain unfinished destinations as non-clickable labels until their real pages are added, avoiding dead links.
 - Admin changes use server-verified PIN sessions and privileged server functions, while customer pages read the live Cloud catalogue and service prices; this keeps credentials off the client and makes edits visible without code changes.
+- Admin RPCs also carry the server-encrypted session in a scoped header, held only in page memory, so blocked preview cookies cannot break PIN login; every operation still verifies the session server-side.

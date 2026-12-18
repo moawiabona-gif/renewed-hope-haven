@@ -4,11 +4,13 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
-import { loginAdmin } from "./admin.functions";
+import { loginAdmin, readAdminSession } from "./admin.functions";
+import { setAdminSession } from "./session";
 
 export default function AdminPinForm({ onUnlocked }: { onUnlocked: () => void }) {
   const { pick } = useI18n();
   const login = useServerFn(loginAdmin);
+  const readSession = useServerFn(readAdminSession);
   const queryClient = useQueryClient();
   const inputRef = useRef<HTMLInputElement>(null);
   const [pin, setPin] = useState("");
@@ -41,7 +43,13 @@ export default function AdminPinForm({ onUnlocked }: { onUnlocked: () => void })
         inputRef.current?.focus();
         return;
       }
-      queryClient.setQueryData(["admin-session"], { unlocked: true });
+      setAdminSession(result.token);
+      const verified = await readSession();
+      if (!verified.unlocked) {
+        setAdminSession(undefined);
+        throw new Error("Admin session could not be verified");
+      }
+      queryClient.setQueryData(["admin-session"], verified);
       await queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
       onUnlocked();
     } catch {

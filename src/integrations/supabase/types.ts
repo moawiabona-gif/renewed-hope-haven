@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_pin_attempts: {
+        Row: {
+          attempted_at: string
+          id: string
+          ip_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string
+          id?: string
+          ip_hash: string
+        }
+        Update: {
+          attempted_at?: string
+          id?: string
+          ip_hash?: string
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           address: string | null
